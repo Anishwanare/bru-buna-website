@@ -227,7 +227,7 @@ video.layer{object-fit:cover}
 #burgerFinal{opacity:0}
 @media(max-width:640px){#cafeVid{object-position:30% 50%}#latteVid{object-position:42% 50%}#burgerFrame{top:0}.vid-frame{top:0;left:0;transform:none;width:100%;height:100svh;min-height:0;aspect-ratio:auto;border:0;box-shadow:none}.vid-frame.square{height:100svh}}
 </style>
-<style>@media(max-width:820px){.vid-frame{width:94vw!important;height:auto!important;aspect-ratio:16/9!important;min-height:0!important;top:110px!important}.vid-frame.square{aspect-ratio:16/9!important}}</style></head>
+<style>@media(max-width:820px){.vid-frame{width:94vw!important;height:auto!important;aspect-ratio:16/9!important;min-height:0!important;top:110px!important}.vid-frame.square{aspect-ratio:16/9!important}}</style><style>#latteVid{display:none!important}@media(max-width:820px){.vid-frame{width:96vw!important;height:62svh!important;aspect-ratio:auto!important;top:96px!important}.vid-frame video{object-fit:cover}}</style></head>
 <body>
 <nav id="nav">
   <a class="brand" href="#top">Bru <span>Buna</span></a>
@@ -244,7 +244,7 @@ video.layer{object-fit:cover}
 <!-- 1 · HERO: café → milk pour → latte-art zoom → steam -->
 <header class="scene" id="top">
   <video class="layer scrub" id="cafeVid" src="videos/hero.mp4" muted playsinline loop preload="metadata" poster="images/opt/img1.jpg" muted playsinline preload="metadata" aria-label="Inside a warm café with big windows"></video>
-  <video class="layer scrub" id="latteVid" src="videos/hero.mp4" muted playsinline loop preload="metadata" poster="images/opt/img2.jpg" muted playsinline preload="metadata" style="opacity:0" aria-label="Steamed milk pouring into a black cup, forming latte art"></video>
+  
   <div class="shade"></div><div class="vignette"></div>
   <div class="scene-copy" id="heroCopy">
     <p class="kicker">Bodakdev · Ahmedabad</p>
@@ -679,5 +679,5 @@ if(window.gsap&&window.ScrollTrigger&&!window.matchMedia('(prefers-reduced-motio
   window.addEventListener('load',function(){ScrollTrigger.refresh()});
 }
 </script>
-<script>document.querySelectorAll("video").forEach(v=>{new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){v.play().catch(()=>{})}else{v.pause()}})},{threshold:.15}).observe(v)})</script></body>
+</body>
 </html>
