@@ -811,5 +811,5 @@ if(window.gsap&&window.ScrollTrigger&&!window.matchMedia('(prefers-reduced-motio
   window.addEventListener('load',function(){ScrollTrigger.refresh()});
 }
 </script>
-</body>
+<script>const ch=document.querySelector('.chapters');if(ch){const items=[...ch.querySelectorAll('a')];ch.addEventListener('mousemove',e=>{items.forEach(a=>{const r=a.getBoundingClientRect(),d=Math.abs(e.clientY-(r.top+r.height/2));const sc=1+Math.max(0,1-d/90)*1.1;a.style.transform='scale('+sc+')'})});ch.addEventListener('mouseleave',()=>items.forEach(a=>a.style.transform=''))}</script></body>
 </html>
