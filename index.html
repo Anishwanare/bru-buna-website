@@ -724,7 +724,7 @@ if(window.gsap&&window.ScrollTrigger&&!window.matchMedia('(prefers-reduced-motio
 
     /* 1 · HERO — generated video scrubbed by scroll: café cup, milk pour,
        latte-art rosetta; title leaves for the pour, returns on the finish. */
-    gsap.timeline({scrollTrigger:{trigger:'#top',start:'top top',end:'+=60%',scrub:.5,pin:true,anticipatePin:1,
+    gsap.timeline({scrollTrigger:{trigger:'#top',start:'top top',end:'+=200%',scrub:.5,pin:true,anticipatePin:1,
       onUpdate:function(self){scrubTo('heroVid',self.progress)}}})
       .to('#scrollCue',{opacity:0,duration:.1},0)
       .to('#heroCopy',{y:-18,opacity:.42,scale:.97,duration:.3,ease:'power1.inOut'},.3)
@@ -739,7 +739,7 @@ if(window.gsap&&window.ScrollTrigger&&!window.matchMedia('(prefers-reduced-motio
       .to({},{duration:.25});
 
     /* 3 · PIZZA — real cheese-pull video scrubbed by scroll */
-    gsap.timeline({scrollTrigger:{trigger:'#pizza',start:'top top',end:'+=55%',scrub:.5,pin:true,anticipatePin:1,invalidateOnRefresh:true,
+    gsap.timeline({scrollTrigger:{trigger:'#pizza',start:'top top',end:'+=190%',scrub:.5,pin:true,anticipatePin:1,invalidateOnRefresh:true,
       onUpdate:function(self){scrubTo('pizzaVid',self.progress)}}})
       .fromTo('#pizza .vid-frame',{scale:.96},{scale:1,ease:'none',duration:1},0)
       .to({},{duration:.15});
@@ -761,7 +761,7 @@ if(window.gsap&&window.ScrollTrigger&&!window.matchMedia('(prefers-reduced-motio
     }
     paintSig();
     var sigTween=gsap.to(sigState,{pos:SIG.length-1,ease:'none',
-      scrollTrigger:{trigger:'#signature',start:'top top',end:'+=130%',scrub:.45,pin:true,anticipatePin:1,invalidateOnRefresh:true,
+      scrollTrigger:{trigger:'#signature',start:'top top',end:'+=220%',scrub:.45,pin:true,anticipatePin:1,invalidateOnRefresh:true,
         snap:{snapTo:1/(SIG.length-1),duration:{min:.18,max:.55},delay:.04,ease:'power1.inOut'},
         onUpdate:paintSig,onRefresh:paintSig}});
     window.__sigGo=function(i){var st=sigTween.scrollTrigger;if(!st)return;var y=st.start+(st.end-st.start)*(i/(SIG.length-1));window.scrollTo({top:y,behavior:'smooth'})};
@@ -797,7 +797,7 @@ if(window.gsap&&window.ScrollTrigger&&!window.matchMedia('(prefers-reduced-motio
 
     /* 7 · BURGER — generated layers-assemble video scrubbed by scroll,
        ending held on the finished stacked burger */
-    gsap.timeline({scrollTrigger:{trigger:'#burger',start:'top top',end:'+=55%',scrub:.5,pin:true,anticipatePin:1,invalidateOnRefresh:true,
+    gsap.timeline({scrollTrigger:{trigger:'#burger',start:'top top',end:'+=190%',scrub:.5,pin:true,anticipatePin:1,invalidateOnRefresh:true,
       onUpdate:function(self){scrubTo('burgerVid',Math.min(1,self.progress/.92))}}})
       .fromTo('#burgerFrame',{scale:.96},{scale:1,ease:'none',duration:.92},0)
       .to({},{duration:.12},.92);
