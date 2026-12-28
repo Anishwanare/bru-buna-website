@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--black:#140e08;--char:#1a130b;--panel:#191309;--cream:#f3ead9;--cream2:#cbbfa8;--muted:#9c8d76;--gold:#c9a15a;--gold2:#e8c987;--line:rgba(201,161,90,.3);--serif:"Cormorant Garamond",Georgia,serif;--sans:"Jost",system-ui,sans-serif}
+:root{--black:#140e08;--char:#1a130b;--panel:#191309;--cream:#f3ead9;--cream2:#e0d2b4;--muted:#c4b294;--gold:#c9a15a;--gold2:#e8c987;--line:rgba(201,161,90,.3);--serif:"Cormorant Garamond",Georgia,serif;--sans:"Jost",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;overflow-x:clip}
 body{background:var(--black);color:var(--cream);font-family:var(--sans);font-weight:300;line-height:1.6;overflow-x:clip;max-width:100vw;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
@@ -19,7 +19,7 @@ img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font-family:var(--sans);cursor:pointer}
 ::selection{background:var(--gold);color:#14100c}
-nav{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px clamp(16px,4vw,48px);border-bottom:1px solid transparent;transition:background .4s,border-color .4s}
+nav{background:linear-gradient(180deg,rgba(8,5,3,.88),rgba(8,5,3,.55) 70%,transparent);position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px clamp(16px,4vw,48px);border-bottom:1px solid transparent;transition:background .4s,border-color .4s}
 nav.scrolled{background:rgba(10,8,6,.9);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
 .brand{font-family:var(--serif);font-size:23px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;white-space:nowrap;text-shadow:0 2px 18px rgba(0,0,0,.8)}
 .brand span{color:var(--gold)}
@@ -30,14 +30,14 @@ nav.scrolled{background:rgba(10,8,6,.9);backdrop-filter:blur(14px);border-bottom
 .btn.solid{background:var(--gold);color:#171208}
 .btn.solid:hover{background:var(--gold2)}
 .navlinks a.nav-cta{min-height:44px;padding:11px 20px 11px 24px;letter-spacing:.18em}
-@media(max-width:860px){.navlinks a:not(.nav-cta){display:none}.brand{font-size:16px;letter-spacing:.16em}.navlinks a.nav-cta{padding:10px 16px 10px 19px;letter-spacing:.14em;white-space:nowrap}}
+@media(max-width:860px){.navlinks a:not(.nav-cta):not(#navCart){display:none}#navCart{font-size:11px;letter-spacing:.14em}.brand{font-size:16px;letter-spacing:.16em}.navlinks a.nav-cta{padding:10px 16px 10px 19px;letter-spacing:.14em;white-space:nowrap}}
 /* pinned scroll scenes */
 .scene{position:relative;height:100vh;height:100lvh;overflow:hidden;background:var(--black)}
 .layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform,opacity}
-.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,5,3,.52),transparent 24%,transparent 42%,rgba(8,5,3,.86) 88%);pointer-events:none;z-index:3}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,5,3,.6),transparent 24%,transparent 40%,rgba(8,5,3,.93) 88%);pointer-events:none;z-index:3}
 .vignette{position:absolute;inset:0;background:radial-gradient(110% 95% at 50% 45%,transparent 72%,rgba(10,8,6,.22));pointer-events:none;z-index:3}
 .scene-copy{position:absolute;left:0;right:0;bottom:0;z-index:6;text-align:center;padding:0 20px clamp(32px,6vh,60px);will-change:transform,opacity}
-.scene-copy::before{content:"";position:absolute;left:0;right:0;bottom:0;height:190%;background:linear-gradient(180deg,transparent,rgba(6,4,2,.55) 45%,rgba(6,4,2,.88));pointer-events:none;z-index:-1}
+.scene-copy::before{content:"";position:absolute;left:0;right:0;bottom:0;height:215%;background:linear-gradient(180deg,transparent,rgba(6,4,2,.7) 45%,rgba(6,4,2,.95));pointer-events:none;z-index:-1}
 .scene-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.52;filter:brightness(.85) saturate(.95);pointer-events:none}
 .scene-bg-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,11,6,.58),rgba(16,11,6,.3) 42%,rgba(16,11,6,.78));pointer-events:none}
 .blur-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(26px) brightness(.5) saturate(1.1);transform:scale(1.18);pointer-events:none}
@@ -74,9 +74,9 @@ nav.scrolled{background:rgba(10,8,6,.9);backdrop-filter:blur(14px);border-bottom
 /* story */
 .story-scene{background:#241a0f;display:flex;flex-direction:column;justify-content:center;padding:92px 0 24px}
 .story-head,.story-rail,.sig-head,.disc-rail,.sig-panel,.sig-dots,.burger-copy,.burger-stage,.best-head,.best-rail{position:relative;z-index:2}
-.story-head{padding:18px clamp(20px,6vw,72px);max-width:1240px;margin:0 auto;width:100%;background:linear-gradient(90deg,rgba(8,5,3,.66),rgba(8,5,3,.34) 62%,transparent)}
-.eyebrow{font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold)}
-h2{font-family:var(--serif);font-weight:500;font-size:clamp(36px,6.5vw,58px);line-height:1.12;margin:10px 0 12px}
+.story-head{padding:18px clamp(20px,6vw,72px);max-width:1240px;margin:0 auto;width:100%;background:linear-gradient(90deg,rgba(8,5,3,.8),rgba(8,5,3,.48) 62%,transparent)}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.42em;text-transform:uppercase;color:var(--gold2);text-shadow:0 2px 12px #000}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(36px,6.5vw,58px);line-height:1.12;margin:10px 0 12px;text-shadow:0 4px 30px rgba(0,0,0,.85)}
 h2 em{font-style:italic;color:var(--gold2)}
 .lede{color:#e6d9c2;font-weight:400;font-size:16.5px;max-width:600px;text-shadow:0 1px 10px rgba(0,0,0,.75)}
 .stats{display:flex;gap:clamp(22px,4vw,52px);margin-top:24px;flex-wrap:wrap}
@@ -89,7 +89,7 @@ h2 em{font-style:italic;color:var(--gold2)}
 .story-card p b{color:var(--gold2);font-family:var(--serif);font-size:20px;display:block;letter-spacing:.06em}
 /* signature */
 .sig-scene{background:#2a1d0f;display:flex;flex-direction:column;justify-content:center;padding:92px 0 20px}
-.sig-head{text-align:center;padding:0 20px}
+.sig-head{text-align:center;padding:14px 20px;background:radial-gradient(60% 130% at 50% 50%,rgba(8,5,3,.72),transparent 72%)}
 .disc-rail{display:flex;gap:clamp(16px,3.4vw,40px);align-items:center;width:max-content;margin:44px auto 0;padding:12px 42vw;will-change:transform}
 .disc{flex:none;width:clamp(140px,21vw,232px);aspect-ratio:1;border-radius:50%;border:2px solid rgba(201,161,90,.35);overflow:hidden;padding:0;background:#000;position:relative;will-change:transform}
 .disc img{width:100%;height:100%;object-fit:cover;will-change:transform}
@@ -113,16 +113,28 @@ h2 em{font-style:italic;color:var(--gold2)}
 .strip-0,.strip-5{-webkit-mask-image:linear-gradient(90deg,transparent 14%,#000 19%,#000 76%,transparent 81%);mask-image:linear-gradient(90deg,transparent 14%,#000 19%,#000 76%,transparent 81%)}.strip-1{-webkit-mask-image:linear-gradient(90deg,transparent 4%,#000 9%,#000 79%,transparent 84%);mask-image:linear-gradient(90deg,transparent 4%,#000 9%,#000 79%,transparent 84%)}.strip-2,.strip-3,.strip-4{-webkit-mask-image:linear-gradient(90deg,transparent 12%,#000 17%,#000 76%,transparent 81%);mask-image:linear-gradient(90deg,transparent 12%,#000 17%,#000 76%,transparent 81%)}
 .strip-0 .lab,.strip-5 .lab{left:21%}.strip-2 .lab,.strip-3 .lab,.strip-4 .lab{left:22%}
 .strip .lab::after{content:"";display:inline-block;vertical-align:middle;width:22px;height:1px;background:var(--gold);margin-left:8px}
-.burger-copy{text-align:center;z-index:5}
+.burger-copy{text-align:center;z-index:5;padding:10px 18px;background:radial-gradient(62% 135% at 50% 50%,rgba(8,5,3,.74),transparent 74%)}
 .burger-copy .big{font-size:clamp(34px,8vw,74px)}
 /* normal sections */
-section.block{padding:clamp(48px,7vw,80px) clamp(20px,6vw,72px);max-width:1240px;margin:0 auto;scroll-margin-top:76px}
+section.block{padding:clamp(44px,6vw,72px) clamp(20px,6vw,72px);max-width:1240px;margin:0 auto;scroll-margin-top:88px}
+#order,#visit,#gallery,#menu,#experience{scroll-margin-top:88px}
+.cart-badge{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 6px;border-radius:99px;background:var(--gold);color:#171208;font-weight:700;font-size:13px;letter-spacing:0;margin-left:8px;vertical-align:middle}
+.skip-link{position:absolute;right:16px;top:86px;z-index:8;font-size:11px;letter-spacing:.22em;text-transform:uppercase;background:rgba(8,5,3,.75);border:1px solid var(--line);padding:11px 16px;color:var(--cream)}
+.rail-hint{text-align:center;color:var(--cream2);font-size:12px;letter-spacing:.24em;text-transform:uppercase;margin-top:14px;position:relative;z-index:2}
+.sig-nav{display:flex;gap:10px;justify-content:center;margin-top:14px;position:relative;z-index:3}.sig-nav button{width:48px;height:48px;background:rgba(8,5,3,.8);border:1px solid var(--gold);color:var(--gold2);font-size:22px}
+.disc .disc-lab{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);background:rgba(8,5,3,.82);color:var(--cream);font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:5px 9px;white-space:nowrap;z-index:2}
+.form-error{display:none;background:rgba(150,45,35,.22);border:1px solid #e08a7a;color:#ffd9d2;padding:12px 14px;margin-top:16px;font-size:14.5px}.form-error.show{display:block}
+.field select{width:100%;min-height:50px;background:var(--black);border:1px solid rgba(201,161,90,.3);color:var(--cream);font-family:var(--sans);font-size:16px;padding:12px 14px;border-radius:0}
+.field input::placeholder,.field textarea::placeholder{color:#b7a888;opacity:1}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two-col .field{margin-top:16px}
+footer nav.foot-links{position:static;display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:20px;padding:0;background:none}footer nav.foot-links a{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--cream2);padding:10px 2px}
+@media(max-width:900px){footer{padding-bottom:118px}}
 .scene{scroll-margin-top:0}
 .center{text-align:center}.center .lede{margin:0 auto}
 .rule{width:64px;height:1px;background:var(--gold);margin:24px auto 0;opacity:.85}
 #menu{max-width:none;background:linear-gradient(180deg,#241a0f,var(--char) 12%,var(--char) 88%,#241a0f)}
 .menu-wrap{max-width:1100px;margin:0 auto}
-.tabs{display:flex;justify-content:center;gap:10px;margin:36px 0 8px;flex-wrap:wrap}
+.tabs{display:flex;justify-content:center;gap:10px;margin:30px 0 8px;flex-wrap:wrap;position:sticky;top:74px;z-index:40;background:rgba(26,19,11,.94);backdrop-filter:blur(12px);padding:10px 6px;border:1px solid rgba(201,161,90,.18)}
 .tab{min-height:48px;padding:12px 26px;background:transparent;border:1px solid var(--line);color:var(--cream2);font-size:12px;letter-spacing:.24em;text-transform:uppercase}
 .tab.on{background:var(--gold);border-color:var(--gold);color:#171208;font-weight:600}
 .menu-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 44px;margin-top:28px}
@@ -139,9 +151,9 @@ section.block{padding:clamp(48px,7vw,80px) clamp(20px,6vw,72px);max-width:1240px
 @media(max-width:820px){.menu-grid{grid-template-columns:minmax(0,1fr)}.item{padding:15px 14px;gap:12px}.item h3{font-size:20px;flex-wrap:wrap}.add{min-width:68px;padding:11px 10px}}
 /* best sellers pinned */
 .best-scene{background:#1d150c;display:flex;flex-direction:column;justify-content:center;padding:92px 0 20px}
-.best-head{padding:18px clamp(20px,6vw,72px);max-width:1240px;margin:0 auto;width:100%;background:linear-gradient(90deg,rgba(8,5,3,.66),rgba(8,5,3,.34) 62%,transparent)}
-.best-rail{display:flex;gap:18px;width:max-content;margin-top:36px;padding:0 clamp(20px,6vw,72px);will-change:transform}
-.best-card{width:min(340px,78vw);flex:none;background:var(--panel);border:1px solid rgba(201,161,90,.18)}
+.best-head{padding:18px clamp(20px,6vw,72px);max-width:1240px;margin:0 auto;width:100%;background:linear-gradient(90deg,rgba(8,5,3,.8),rgba(8,5,3,.48) 62%,transparent)}
+.best-rail{display:flex;gap:18px;width:max-content;margin-top:30px;padding:0 clamp(20px,6vw,72px);will-change:transform}
+.best-card{width:min(330px,80vw);flex:none;background:var(--panel);border:1px solid rgba(201,161,90,.18)}
 .best-card img{width:100%;height:min(270px,36svh);object-fit:cover}
 .best-card .bc{padding:18px}
 .best-card h3{font-family:var(--serif);font-size:24px;font-weight:600}
@@ -159,7 +171,7 @@ section.block{padding:clamp(48px,7vw,80px) clamp(20px,6vw,72px);max-width:1240px
 .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:42px}
 .gal button{padding:0;border:1px solid rgba(201,161,90,.16);background:var(--panel);overflow:hidden;position:relative;min-height:44px;aspect-ratio:4/3;width:100%}
 .gal img{width:100%;height:100%;object-fit:cover;object-position:50% 42%}
-.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 12px;text-align:left;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--cream);background:linear-gradient(180deg,transparent,rgba(10,8,6,.88))}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 13px;font-weight:600;text-shadow:0 2px 8px #000;text-align:left;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--cream);background:linear-gradient(180deg,transparent,rgba(10,8,6,.88))}
 @media(max-width:820px){.gal{grid-template-columns:1fr 1fr}}
 
 .visit{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);align-items:start}
@@ -207,7 +219,7 @@ footer .ftag{color:var(--gold);letter-spacing:.4em;text-transform:uppercase;font
 .lb-close{position:absolute;top:16px;right:16px;width:52px;height:52px;background:transparent;border:1px solid var(--gold);color:var(--cream);font-size:22px}
 .lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;background:rgba(20,16,12,.8);border:1px solid var(--line);color:var(--cream);font-size:24px}
 .lb-prev{left:12px}.lb-next{right:12px}
-.toast{position:fixed;left:50%;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,20px);z-index:80;background:var(--gold);color:#171208;font-weight:600;font-size:14px;padding:13px 24px;opacity:0;pointer-events:none;transition:.35s;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+.toast{position:fixed;left:50%;top:calc(82px + env(safe-area-inset-top,0px));transform:translate(-50%,-14px);z-index:95;text-align:center;white-space:normal;line-height:1.35;box-shadow:0 16px 40px rgba(0,0,0,.55);background:var(--gold);color:#171208;font-weight:600;font-size:14px;padding:13px 24px;opacity:0;pointer-events:none;transition:.35s;max-width:min(92vw,480px)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:640px){.story-scene{padding:88px 0 14px;justify-content:center}.story-scene h2{font-size:34px;margin:6px 0 8px}.story-scene .lede{font-size:14.5px;line-height:1.5}.story-card{width:76vw}.story-card img{height:min(240px,30svh)}.story-card p{padding:12px 14px;font-size:14px}.story-rail{margin-top:20px}.stats{margin-top:14px;gap:20px}.stat b{font-size:28px}.lede{font-size:15px}.tag{letter-spacing:.28em}.ctas .btn{flex:1 1 150px;padding-left:12px;padding-right:12px;letter-spacing:.16em}.scroll-cue{display:none}.sig-scene{justify-content:center;padding-top:88px}.sig-scene h2{font-size:34px}.disc{width:min(164px,44vw)}.burger-stage{width:96vw;margin:20px 0 6px}.burger-copy .big{font-size:42px}.sig-panel{margin-top:34px}.disc-rail{margin-top:36px}.best-scene{justify-content:center;padding-top:88px}.best-card img{height:min(250px,32svh)}}
 .reveal{opacity:0;transform:translateY(42px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.25,1)}
@@ -219,32 +231,31 @@ footer .ftag{color:var(--gold);letter-spacing:.4em;text-transform:uppercase;font
 #visit{padding-top:22px}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}{html{scroll-behavior:auto}.scene{height:auto;min-height:100svh}}
 
-/* scroll-scrubbed real videos */
+/* scroll-scrubbed generated videos (landscape 16:9) */
 video.layer{object-fit:cover}
-.vid-frame{position:absolute;left:50%;top:70px;transform:translateX(-50%);height:calc(100svh - 330px);min-height:340px;aspect-ratio:9/16;overflow:hidden;border:1px solid rgba(201,161,90,.45);box-shadow:0 34px 90px rgba(0,0,0,.72);z-index:2;background:#000}
-.vid-frame video,.vid-frame img.poster-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.vid-frame.square{aspect-ratio:1/1;height:calc(100svh - 360px)}
-#burgerFinal{opacity:0}
-@media(max-width:640px){#cafeVid{object-position:30% 50%}#latteVid{object-position:42% 50%}#burgerFrame{top:0}.vid-frame{top:0;left:0;transform:none;width:100%;height:100svh;min-height:0;aspect-ratio:auto;border:0;box-shadow:none}.vid-frame.square{height:100svh}}
+.vid-frame{position:absolute;left:0;right:0;top:78px;margin-inline:auto;width:min(1080px,92vw,calc((100svh - 400px)*1.7778));aspect-ratio:16/9;overflow:hidden;border:1px solid rgba(201,161,90,.45);box-shadow:0 34px 90px rgba(0,0,0,.72);z-index:2;background:#000}
+.vid-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#burgerFrame{position:relative;top:auto;flex:none;width:min(920px,92vw,calc((100svh - 400px)*1.7778))}
+#pizzaVid{object-position:50% 42%}#momosVid{object-position:50% 40%}#burgerVid{object-position:50% 44%}
+@media(max-width:640px){#heroVid{object-position:45% 50%}.vid-frame{top:9svh;width:96vw;height:62svh;aspect-ratio:auto}#burgerFrame{top:auto;width:96vw;height:62svh}.burger-scene{padding:76px 8px 14px}.burger-copy .scene-sub{display:none}.burger-copy .big{font-size:34px}.burger-copy{padding:4px 10px}.add-scene{margin-top:10px}.scene-copy{padding-bottom:26px}.burger-scene{padding-top:82px}}
 </style>
-<style>@media(max-width:820px){.vid-frame{width:94vw!important;height:auto!important;aspect-ratio:16/9!important;min-height:0!important;top:110px!important}.vid-frame.square{aspect-ratio:16/9!important}}</style><style>#latteVid{display:none!important}@media(max-width:820px){.vid-frame{width:96vw!important;height:62svh!important;aspect-ratio:auto!important;top:96px!important}.vid-frame video{object-fit:cover}}</style></head>
+</head>
 <body>
 <nav id="nav">
   <a class="brand" href="#top">Bru <span>Buna</span></a>
   <div class="navlinks">
     <a href="#menu" data-tab="coffee">Coffee</a>
     <a href="#menu" data-tab="cakes">Cakes</a>
-    <a href="#menu">Menu</a>
+    <a href="#menu" data-tab="all">Menu</a>
     <a href="#gallery">Gallery</a>
     <a href="#visit">Contact</a>
-    <a class="btn nav-cta" href="#order">Book Table</a>
+    <a href="#order" id="navCart">Order<span class="cart-badge" id="cartBadge" aria-label="items in order">0</span></a><a class="btn nav-cta" href="#order" data-book="1">Book Table</a>
   </div>
 </nav>
 
 <!-- 1 · HERO: café → milk pour → latte-art zoom → steam -->
 <header class="scene" id="top">
-  <video class="layer scrub" id="cafeVid" src="videos/hero.mp4" muted playsinline loop preload="metadata" poster="images/opt/img1.jpg" muted playsinline preload="metadata" aria-label="Inside a warm café with big windows"></video>
-  
+  <video class="layer scrub" id="heroVid" src="videos/hero.mp4" poster="images/opt2/img1.jpg" muted playsinline preload="metadata" aria-label="A black cup in a warm café, steamed milk pouring in to form latte art"></video>
   <div class="shade"></div><div class="vignette"></div>
   <div class="scene-copy" id="heroCopy">
     <p class="kicker">Bodakdev · Ahmedabad</p>
@@ -252,37 +263,37 @@ video.layer{object-fit:cover}
     <p class="tag">Good Coffee. Good Mood.</p>
     <div class="ctas">
       <a class="btn solid" href="#menu">Explore Menu</a>
-      <a class="btn" href="#order">Order / Book Table</a>
+      <a class="btn" href="#order" data-book="1">Book a Table</a>
     </div>
   </div>
-  <div class="scroll-cue" id="scrollCue">Scroll<i></i></div>
+  <div class="scroll-cue" id="scrollCue">Scroll<i></i></div><a class="skip-link" href="#menu">Skip to menu ↓</a>
 </header>
 
 <!-- 2 · OUR STORY -->
 <div class="scene story-scene" id="story">
-  <img class="scene-bg" src="images/opt/img3.jpg" alt="" aria-hidden="true"><div class="scene-bg-shade"></div>
+  <img class="scene-bg" src="images/opt2/img2.jpg" alt="" aria-hidden="true"><div class="scene-bg-shade"></div>
   <div class="story-head">
     <p class="eyebrow">Our Story</p>
     <h2>Slow coffee, <em>warm corners.</em></h2>
     <p class="lede">Tucked into Bodakdev, Bru Buna is the kind of café you walk into for a quick espresso and stay in for a second cup — woven pendant lights, hanging greens, cane chairs, and a wall that says it best.</p>
     <div class="stats">
-      <div class="stat"><b>40+</b><span>Coffees &amp; brews</span></div>
+      <div class="stat"><b>21</b><span>Menu favourites</span></div>
       <div class="stat"><b>Fresh</b><span>Cakes daily</span></div>
       <div class="stat"><b>Bodakdev</b><span>Ahmedabad</span></div>
     </div>
   </div>
   <div class="story-rail" id="storyRail">
-    <div class="story-card"><img src="images/opt/img4.jpg" alt="Inside Bru Buna — woven pendant lights, hanging plants and the menu wall"><p><b>The Corner</b>Greens, warm light and the menu wall — our favourite seat in the house.</p></div>
-    <div class="story-card"><img src="images/opt/img5.jpg" alt="Cosy seating corner at Bru Buna with a Good Coffee Good Mood frame"><p><b>Good Mood</b>Wooden tables made for long conversations and second cups.</p></div>
-    <div class="story-card"><img src="images/opt/img6.jpg" alt="Bru Buna menu wall under hanging greens and woven lamps"><p><b>The Menu Wall</b>From classic cold coffee to dessert-style brews, made to slow you down.</p></div>
-    <div class="story-card"><img src="images/opt/img7.jpg" alt="Milk pouring into a black cup to form latte art"><p><b>The Pour</b>Every cup finished by hand — rosetta, heart, or whatever the milk decides.</p></div>
+    <div class="story-card"><img src="images/opt2/img3.jpg" alt="Inside Bru Buna — woven pendant lights, hanging plants and the menu wall"><p><b>The Corner</b>Greens, warm light and the menu wall — our favourite seat in the house.</p></div>
+    <div class="story-card"><img src="images/opt2/img4.jpg" alt="Cosy seating corner at Bru Buna with a Good Coffee Good Mood frame"><p><b>Good Mood</b>Wooden tables made for long conversations and second cups.</p></div>
+    <div class="story-card"><img src="images/opt2/img5.jpg" alt="A slice of cake with whipped cream on a plate" loading="lazy"><p><b>Cakes &amp; Bakes</b>Fresh slices and bakes to pair with your cup — ask what is in the counter today.</p></div>
+    <div class="story-card"><img src="images/opt2/img6.jpg" alt="Milk pouring into a black cup to form latte art"><p><b>The Pour</b>Every cup finished by hand — rosetta, heart, or whatever the milk decides.</p></div>
   </div>
-</div>
+<p class="rail-hint">Keep scrolling →</p></div>
 
 <!-- 3 · ARTISAN PIZZA: whole framed photo throughout -->
 <div class="scene" id="pizza">
-  <img class="blur-bg" src="images/opt/img8.jpg" alt="" aria-hidden="true">
-  <div class="vid-frame" style="width:96vw;height:62svh;aspect-ratio:auto;top:96px"><video class="scrub" id="pizzaVid" src="videos/pizza.mp4" muted playsinline loop preload="metadata" poster="images/opt/img9.jpg" muted playsinline preload="metadata" aria-label="A pizza slice lifting with a long mozzarella cheese pull"></video></div>
+  <img class="blur-bg" src="images/opt2/img7.jpg" alt="" aria-hidden="true">
+  <div class="vid-frame"><video class="scrub" id="pizzaVid" src="videos/pizza.mp4" poster="images/opt2/img8.jpg" muted playsinline preload="metadata" aria-label="A pizza slice lifting with a long mozzarella cheese pull"></video></div>
   <div class="shade"></div><div class="vignette"></div>
   <div class="scene-copy" id="pizzaCopy">
     <p class="kicker">From the Oven</p>
@@ -294,7 +305,7 @@ video.layer{object-fit:cover}
 
 <!-- 4 · SIGNATURE COLLECTION discs -->
 <div class="scene sig-scene" id="signature">
-  <img class="scene-bg" src="images/opt/img10.jpg" alt="" aria-hidden="true"><div class="scene-bg-shade"></div>
+  <img class="scene-bg" src="images/opt2/img9.jpg" alt="" aria-hidden="true"><div class="scene-bg-shade"></div>
   <div class="sig-head">
     <p class="eyebrow">Signature Collection</p>
     <h2>Keep scrolling, <em>keep tasting.</em></h2>
@@ -305,13 +316,13 @@ video.layer{object-fit:cover}
     <div class="sp-price" id="sigPrice">₹149</div>
     <button class="btn solid" id="sigAdd" type="button">Add +</button>
   </div>
-  <div class="sig-dots" id="sigDots"></div>
+  <div class="sig-nav"><button type="button" id="sigPrev" aria-label="Previous signature item">‹</button><button type="button" id="sigNext" aria-label="Next signature item">›</button></div><div class="sig-dots" id="sigDots"></div><p class="rail-hint">Scroll or tap an item</p>
 </div>
 
 <!-- 5 · STEAMED PERFECTION: steamer → steam → chutney plate -->
 <div class="scene" id="steamer">
-  <img class="blur-bg" src="images/opt/img11.jpg" alt="" aria-hidden="true">
-  <div class="vid-frame" style="width:96vw;height:62svh;aspect-ratio:auto;top:96px"><video class="scrub" id="momosVid" src="videos/momos.mp4" muted playsinline loop preload="metadata" poster="images/opt/img12.jpg" muted playsinline preload="metadata" aria-label="Bamboo steamer opening to reveal momos, one lifted with chopsticks"></video></div>
+  <img class="blur-bg" src="images/opt2/img10.jpg" alt="" aria-hidden="true">
+  <div class="vid-frame"><video class="scrub" id="momosVid" src="videos/momos.mp4" poster="images/opt2/img11.jpg" muted playsinline preload="metadata" aria-label="Bamboo steamer opening to reveal momos, one lifted with chopsticks"></video></div>
   <div class="shade"></div><div class="vignette"></div>
   <div class="scene-copy" id="steamCopy">
     <p class="kicker">Steamed Perfection</p>
@@ -327,28 +338,28 @@ video.layer{object-fit:cover}
     <div class="center">
       <p class="eyebrow">Culinary Delights</p>
       <h2>Coffee, cakes <em>&amp; kitchen</em></h2>
-      <p class="lede"><b style="color:var(--gold2)">Tap Add on</b> anything you like — we’ll build your order below and send it on WhatsApp.</p>
+      <p class="lede">Choose <b style="color:var(--gold2)">Add</b> on anything you like — we’ll build your order below and send it on WhatsApp.</p>
       <div class="rule"></div>
     </div>
     <div class="tabs" role="tablist" aria-label="Menu categories">
-      <button class="tab on" data-cat="coffee" role="tab" aria-selected="true">Coffee</button>
+      <button class="tab on" data-cat="coffee" role="tab" aria-selected="true">Coffee &amp; Tea</button>
       <button class="tab" data-cat="cakes" role="tab" aria-selected="false">Cakes &amp; Bakes</button>
       <button class="tab" data-cat="kitchen" role="tab" aria-selected="false">Kitchen</button>
       <button class="tab" data-cat="all" role="tab" aria-selected="false">Everything</button>
     </div>
     <div class="menu-grid" id="menuGrid"></div>
-    <p class="menu-note">Demo prices shown — final price confirmed at the café / on WhatsApp.</p>
+    <p class="menu-note">Prices include taxes. Whole cakes need a day’s notice — we confirm every order on WhatsApp before preparing it.</p>
   </div>
 </section>
 
 <!-- 7 · BURGER layers -->
 <div class="scene burger-scene" id="burger">
-  <img class="blur-bg" src="images/opt/img13.jpg" alt="" aria-hidden="true"><div class="scene-bg-shade"></div>
+  <img class="blur-bg" src="images/opt2/img12.jpg" alt="" aria-hidden="true"><div class="scene-bg-shade"></div>
   <div class="burger-copy" id="burgerHead">
     <p class="eyebrow">Layer by Layer</p>
     <h2 class="big">The Signature Burger</h2>
   </div>
-  <div class="vid-frame square" id="burgerFrame" style="width:96vw;height:62svh;aspect-ratio:auto;top:96px"><video class="scrub" id="burgerVid" src="videos/burger.mp4" muted playsinline loop preload="metadata" poster="images/opt/img14.jpg" muted playsinline preload="metadata" aria-label="A burger being assembled layer by layer on a wooden board"></video><img class="poster-fallback" id="burgerFinal" src="images/opt/img15.jpg" alt="The finished signature burger, layers stacked"></div>
+  <div class="vid-frame" id="burgerFrame"><video class="scrub" id="burgerVid" src="videos/burger.mp4" poster="images/opt2/img13.jpg" muted playsinline preload="metadata" aria-label="Burger layers floating, then assembling into the finished stacked burger"></video></div>
   <div class="burger-copy" id="burgerFoot">
     <p class="scene-sub" style="margin-top:6px">Sesame top bun, lettuce, tomato, melting cheese and the patty — every layer in its place.</p>
     <button class="btn solid add-scene" data-add="burger" type="button">Add Burger · ₹199</button>
@@ -357,12 +368,12 @@ video.layer{object-fit:cover}
 
 <!-- 8 · BEST SELLERS rail -->
 <div class="scene best-scene" id="best">
-  <img class="scene-bg" src="images/opt/img16.jpg" alt="" aria-hidden="true"><div class="scene-bg-shade"></div>
+  <img class="scene-bg" src="images/opt2/img14.jpg" alt="" aria-hidden="true"><div class="scene-bg-shade"></div>
   <div class="best-head">
     <p class="eyebrow">Best Sellers</p>
     <h2>Loved, <em>ordered, repeated.</em></h2>
   </div>
-  <div class="best-rail" id="bestRail"></div>
+  <div class="best-rail" id="bestRail"></div><p class="rail-hint">Keep scrolling →</p>
 </div>
 
 <!-- 9 · THE EXPERIENCE -->
@@ -372,15 +383,15 @@ video.layer{object-fit:cover}
   <div class="exp">
     <div class="exp-row">
       <div class="exp-txt"><h3>The <em>Bean</em></h3><p>Good coffee starts before the cup. Beans chosen for a round, chocolatey body that holds up in milk and shines black.</p></div>
-      <div class="exp-imgwrap"><img class="exp-img" src="images/opt/img17.jpg" alt="Freshly roasted coffee beans with a grinder" loading="lazy"></div>
+      <div class="exp-imgwrap"><img class="exp-img" src="images/opt2/img15.jpg" alt="Freshly roasted coffee beans with a grinder" loading="lazy"></div>
     </div>
     <div class="exp-row">
-      <div class="exp-imgwrap"><img class="exp-img" src="images/opt/img18.jpg" alt="Bru Buna interior with pendant lights and hanging greens" loading="lazy"></div>
-      <div class="exp-txt"><h3>The <em>Roast</em></h3><p>Roasted for sweetness, not bitterness — so the last sip tastes like the first. Sit under the greens and take your time.</p></div>
+      <div class="exp-imgwrap"><img class="exp-img" src="images/opt2/img16.jpg" alt="Steamed milk pouring into a black cup to form latte art" loading="lazy"></div>
+      <div class="exp-txt"><h3>The <em>Pour</em></h3><p>Steamed milk, a steady hand, and the rosetta blooms on top. Every cup is finished to order — never rushed, never reheated.</p></div>
     </div>
     <div class="exp-row">
       <div class="exp-txt"><h3>The <em>Cup</em></h3><p>Black cup, warm light, nowhere to rush to. That is the whole Bru Buna idea — good coffee, good mood.</p></div>
-      <div class="exp-imgwrap"><img class="exp-img" src="images/opt/img19.jpg" alt="A black cup of coffee on a wooden café table" loading="lazy"></div>
+      <div class="exp-imgwrap"><img class="exp-img" src="images/opt2/img17.jpg" alt="A black cup of coffee on a wooden café table" loading="lazy"></div>
     </div>
   </div>
 </section>
@@ -389,7 +400,7 @@ video.layer{object-fit:cover}
   <div class="center">
     <p class="eyebrow">Gallery</p>
     <h2>Inside <em>Bru Buna</em></h2>
-    <p class="lede">Real photos from the café. Tap any photo to see it big.</p>
+    <p class="lede">Inside the café and from the counter. Select any photo to see it big.</p>
     <div class="rule"></div>
   </div>
   <div class="gal" id="gal"></div>
@@ -400,12 +411,13 @@ video.layer{object-fit:cover}
     <p class="eyebrow">Visit Us</p>
     <h2>Come, sit <em>a while.</em></h2>
     <div>
-      <div class="vrow"><span class="k">Where</span><span class="v"><b>Bru Buna Café</b><br>Bodakdev, Ahmedabad, Gujarat</span></div>
-      <div class="vrow"><span class="k">Hours</span><span class="v">Open daily — mornings to late evening<br><small style="color:var(--muted)">Call / WhatsApp to confirm today’s hours</small></span></div>
+      <div class="vrow"><span class="k">Where</span><span class="v"><b>Bru Buna Café</b><br>Judges Bungalow Road, Bodakdev,<br>Ahmedabad, Gujarat</span></div>
+      <div class="vrow"><span class="k">Call</span><span class="v"><a href="tel:+916355242028"><b>+91 63552 42028</b></a><br><small style="color:var(--cream2)">Tap to call the café</small></span></div>
+      <div class="vrow"><span class="k">Hours</span><span class="v"><b>Open daily</b> — morning to late evening<br><small style="color:var(--cream2)">Call +91 63552 42028 to confirm today’s hours</small></span></div>
       <div class="vrow"><span class="k">Order</span><span class="v">WhatsApp your order or table booking —<br>we reply on the same chat.</span></div>
       <div class="vrow"><span class="k">Good for</span><span class="v">Coffee dates · work corners · cake cravings · slow evenings</span></div>
     </div>
-    <p style="margin-top:26px"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Bru+Buna+Bodakdev+Ahmedabad" target="_blank" rel="noopener">Get Directions</a></p>
+    <p style="margin-top:26px"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Bru+Buna+Judges+Bungalow+Road+Bodakdev+Ahmedabad" target="_blank" rel="noopener">Get Directions</a></p>
   </div>
   <div class="order-card" id="order">
     <h3>Your order</h3>
@@ -418,16 +430,26 @@ video.layer{object-fit:cover}
         <button type="button" data-mode="Book a table">Book a Table</button>
       </div>
     </div>
+    <div id="bookingFields" hidden>
+      <div class="two-col">
+        <div class="field"><label for="bookDate">Date</label><input id="bookDate" type="date"></div>
+        <div class="field"><label for="bookTime">Time</label><input id="bookTime" type="time"></div>
+      </div>
+      <div class="field"><label for="bookParty">How many people?</label><select id="bookParty"><option value="">Select party size</option><option>2 people</option><option>3 people</option><option>4 people</option><option>5 people</option><option>6 people</option><option>7+ people</option></select></div>
+    </div>
+    <div id="pickupFields"><div class="field"><label for="pickupTime">Pickup time</label><input id="pickupTime" type="time"></div></div>
     <div class="field"><label for="custName">Your name</label><input id="custName" type="text" placeholder="e.g. Anish" autocomplete="name"></div>
     <div class="field"><label for="custNote">Note <span style="text-transform:none;letter-spacing:0;color:var(--muted)">(time, people, less sugar…)</span></label><textarea id="custNote" rows="2" placeholder="e.g. Table for 4 at 7 pm / less sweet please"></textarea></div>
-    <button class="btn wa-btn" id="waBtn" type="button">Send on WhatsApp</button>
-    <p class="order-hint">Opens WhatsApp with your order ready — just press send.</p>
+    <div class="form-error" id="formError" role="alert"></div><button class="btn wa-btn" id="waBtn" type="button">Send on WhatsApp</button>
+    <p class="order-hint">Opens WhatsApp with everything filled in — just press send. We confirm on the same chat.</p>
   </div>
 </section>
 
 <footer>
   <p class="brand">Bru <span style="color:var(--gold)">Buna</span></p>
-  <p>Bodakdev, Ahmedabad · Coffee &amp; Cakes</p>
+  <p>Judges Bungalow Road, Bodakdev, Ahmedabad · Coffee &amp; Cakes</p>
+  <p><a href="tel:+916355242028">+91 63552 42028</a> · Open daily, morning to late evening</p>
+  <nav class="foot-links" aria-label="Footer"><a href="#menu">Menu</a><a href="#gallery">Gallery</a><a href="#visit">Visit</a><a href="#order" data-book="1">Book a Table</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Bru+Buna+Judges+Bungalow+Road+Bodakdev+Ahmedabad" target="_blank" rel="noopener">Directions</a></nav>
   <p class="ftag">Good Coffee · Good Mood</p>
 </footer>
 
@@ -438,7 +460,7 @@ video.layer{object-fit:cover}
 <div class="lightbox" id="lightbox" role="dialog" aria-label="Photo viewer">
   <button class="lb-close" id="lbClose" aria-label="Close">✕</button>
   <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous photo">‹</button>
-  <img id="lbImg" src="images/opt/img20.jpg" alt="Bru Buna café photo">
+  <img id="lbImg" src="images/opt2/img18.jpg" alt="Bru Buna café photo">
   <p class="cap" id="lbCap"></p>
   <button class="lb-nav lb-next" id="lbNext" aria-label="Next photo">›</button>
 </div>
@@ -449,28 +471,35 @@ video.layer{object-fit:cover}
 <script>
 var MENU=[
  {id:'espresso',cat:'coffee',name:'Espresso',desc:'Short, strong, straight to the point',price:99},
- {id:'cappuccino',cat:'coffee',name:'Cappuccino',desc:'Velvety foam, cocoa dust, classic comfort',price:149,tag:'Loved',img:'images/opt/img21.jpg'},
+ {id:'cappuccino',cat:'coffee',name:'Cappuccino',desc:'Velvety foam, cocoa dust, classic comfort',price:149,tag:'Loved',img:'images/opt2/img19.jpg'},
  {id:'latte',cat:'coffee',name:'Café Latte',desc:'Silky steamed milk over a double shot',price:159},
- {id:'coldcoffee',cat:'coffee',name:'Classic Cold Coffee',desc:'Blended thick, chilled, café-style',price:179,tag:'Signature',img:'images/opt/img22.jpg'},
+ {id:'coldcoffee',cat:'coffee',name:'Classic Cold Coffee',desc:'Blended thick, chilled, café-style',price:179,tag:'Signature',img:'images/opt2/img20.jpg'},
  {id:'mocha',cat:'coffee',name:'Café Mocha',desc:'Espresso meets chocolate, whipped top',price:189},
  {id:'hazelnut',cat:'coffee',name:'Hazelnut Cold Coffee',desc:'Nutty, creamy, dessert in a glass',price:209},
  {id:'browniecc',cat:'coffee',name:'Brownie Cold Coffee',desc:'Cold coffee with brownie crumble',price:229},
  {id:'greentea',cat:'coffee',name:'Japanese Green Tea',desc:'Light, clean, calming',price:129},
- {id:'choccake',cat:'cakes',name:'Chocolate Truffle Slice',desc:'Rich ganache layers, melt-in-mouth',price:149,tag:'Loved',img:'images/opt/img23.jpg'},
+ {id:'choccake',cat:'cakes',name:'Chocolate Truffle Slice',desc:'Rich ganache layers, melt-in-mouth',price:149,tag:'Loved',img:'images/opt2/img21.jpg'},
  {id:'cheesecake',cat:'cakes',name:'Baked Cheesecake Slice',desc:'Creamy, golden top, biscuit base',price:179},
  {id:'redvelvet',cat:'cakes',name:'Red Velvet Slice',desc:'Soft crumb, cream-cheese frosting',price:169},
  {id:'brownie',cat:'cakes',name:'Walnut Brownie',desc:'Fudgy centre, toasted walnuts',price:119},
  {id:'croissant',cat:'cakes',name:'Butter Croissant',desc:'Flaky, golden, baked fresh',price:99},
  {id:'wholecake',cat:'cakes',name:'Whole Cake (500g)',desc:'Chocolate / red velvet — order a day ahead',price:549,tag:'Pre-order'},
- {id:'pizza',cat:'kitchen',name:'Artisan Pizza',desc:'Blistered crust, molten mozzarella, cheese pull',price:299,tag:'Signature',img:'images/opt/img24.jpg'},
- {id:'momos',cat:'kitchen',name:'Steamed Momos (8 pc)',desc:'Bamboo-steamed, red chutney on the side',price:149,tag:'Steaming',img:'images/opt/img25.jpg'},
- {id:'burger',cat:'kitchen',name:'Signature Burger',desc:'Stacked layers, melting cheese, toasted bun',price:199,tag:'Layered',img:'images/opt/img26.jpg'}
+ {id:'pizza',cat:'kitchen',name:'Artisan Pizza',desc:'Blistered crust, molten mozzarella, cheese pull',price:299,tag:'Signature',img:'images/opt2/img22.jpg'},
+ {id:'momos',cat:'kitchen',name:'Steamed Momos (8 pc)',desc:'Bamboo-steamed, red chutney on the side',price:149,tag:'Steaming',img:'images/opt2/img23.jpg'},
+ {id:'burger',cat:'kitchen',name:'Signature Burger',desc:'Stacked layers, melting cheese, toasted bun',price:199,tag:'Layered',img:'images/opt2/img24.jpg'},
+ {id:'garlicbread',cat:'kitchen',name:'Cheesy Garlic Bread',desc:'Toasted, garlicky, loaded with cheese',price:149},
+ {id:'fries',cat:'kitchen',name:'Peri Peri Fries',desc:'Crisp fries, peri peri dust',price:129},
+ {id:'pasta',cat:'kitchen',name:'Alfredo Pasta',desc:'Creamy white sauce, herbs, garlic bread',price:249},
+ {id:'sandwich',cat:'kitchen',name:'Grilled Veg Sandwich',desc:'Triple-layer, mint chutney, crisped golden',price:139}
 ];
 var SIG=['cappuccino','pizza','momos','burger','choccake','coldcoffee'];
 var PHOTOS=[
- {src:'images/opt/img27.jpg',cap:'The café corner',alt:'Bru Buna interior with woven pendant lights, hanging plants and menu wall'},
- {src:'images/opt/img28.jpg',cap:'Good coffee, good mood',alt:'Cosy seating corner at Bru Buna with wooden tables and a Good Coffee Good Mood frame'},
- {src:'images/opt/img29.jpg',cap:'The menu wall',alt:'Bru Buna menu wall under hanging greens and woven lamps'}
+ {src:'images/opt2/img25.jpg',cap:'The café corner',alt:'Bru Buna interior with woven pendant lights, hanging plants and menu wall'},
+ {src:'images/opt2/img26.jpg',cap:'Good coffee, good mood',alt:'Cosy seating corner at Bru Buna with wooden tables and a Good Coffee Good Mood frame'},
+ {src:'images/opt2/img27.jpg',cap:'The menu wall',alt:'Bru Buna menu wall under hanging greens and woven lamps'},
+ {src:'images/opt2/img28.jpg',cap:'The pour',alt:'Milk pouring into a black cup to form latte art'},
+ {src:'images/opt2/img29.jpg',cap:'Latte art',alt:'A finished latte with rosetta art seen from above'},
+ {src:'images/opt2/img30.jpg',cap:'From the cake counter',alt:'A slice of chocolate cake'}
 ];
 var cart={},mode='Order for pickup',curCat='coffee',sigIdx=0;
 function $(id){return document.getElementById(id)}
@@ -504,10 +533,18 @@ function renderCart(){
   var c=cartCount();
   $('sbCount').textContent=c+(c===1?' item':' items')+' in your order';
   $('sbTotal').textContent=money(cartTotal())+' total';
-  $('stickyBar').classList.toggle('show',c>0);
+  $('stickyBar').classList.toggle('show',c>0);$('cartBadge').textContent=c;syncAddButtons();
 }
 var toastTimer;
 function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show')},2200)}
+function syncAddButtons(){
+  var b=document.querySelectorAll('[data-add]');
+  for(var i=0;i<b.length;i++){var id=b[i].getAttribute('data-add'),m=byId(id),n=cart[id]||0;
+    if(b[i].classList.contains('add-scene'))b[i].textContent=(n?'Added · '+n+' — add another':'Add '+m.name.replace('Steamed ','').replace('Signature ','').replace('Artisan ','')+' · '+money(m.price));
+    else if(b[i].classList.contains('add')){b[i].textContent=n?'Added · '+n:'Add +';b[i].classList.toggle('added',!!n)}
+  }
+  var sn=cart[SIG[sigIdx]]||0;$('sigAdd').textContent=sn?'Added · '+sn:'Add +';
+}
 function addItem(id,quiet){cart[id]=(cart[id]||0)+1;renderMenu();renderCart();if(!quiet)toast(byId(id).name+' added — '+money(cartTotal())+' total')}
 function setCat(cat){curCat=cat;var t=document.querySelectorAll('.tab');for(var i=0;i<t.length;i++){var on=t[i].getAttribute('data-cat')===cat;t[i].classList.toggle('on',on);t[i].setAttribute('aria-selected',on)}renderMenu();if(window.ScrollTrigger)ScrollTrigger.refresh()}
 var tabEls=document.querySelectorAll('.tab');
@@ -515,28 +552,51 @@ for(var ti=0;ti<tabEls.length;ti++)tabEls[ti].addEventListener('click',function(
 var navTabs=document.querySelectorAll('[data-tab]');
 for(var ni=0;ni<navTabs.length;ni++)navTabs[ni].addEventListener('click',function(){setCat(this.getAttribute('data-tab'))});
 var segBtns=document.querySelectorAll('#modeSeg button');
-for(var si=0;si<segBtns.length;si++)segBtns[si].addEventListener('click',function(){mode=this.getAttribute('data-mode');for(var j=0;j<segBtns.length;j++)segBtns[j].classList.toggle('on',segBtns[j]===this)});
+function setMode(m){mode=m;for(var j=0;j<segBtns.length;j++)segBtns[j].classList.toggle('on',segBtns[j].getAttribute('data-mode')===m);
+  var booking=m==='Book a table';
+  $('bookingFields').hidden=!booking;$('pickupFields').hidden=booking;
+  $('cartBox').style.display=booking?'none':'';document.querySelector('.total-row').style.display=booking?'none':'';
+  document.querySelector('.order-card h3').textContent=booking?'Book a table':'Your order';
+  document.querySelector('.order-card .sub').textContent=booking?'Pick a date, time and party size — we confirm on WhatsApp.':'Add items from the menu, then send it to us on WhatsApp.';
+  $('waBtn').textContent=booking?'Book on WhatsApp':'Send on WhatsApp';hideError()}
+for(var si=0;si<segBtns.length;si++)segBtns[si].addEventListener('click',function(){setMode(this.getAttribute('data-mode'))});
+var bookLinks=document.querySelectorAll('[data-book]');
+for(var bi=0;bi<bookLinks.length;bi++)bookLinks[bi].addEventListener('click',function(){setMode('Book a table')});
+function showError(msg){var e=$('formError');e.textContent=msg;e.classList.add('show');toast(msg)}
+function hideError(){$('formError').classList.remove('show')}
 $('waBtn').addEventListener('click',function(){
+  hideError();
   var ids=Object.keys(cart),name=$('custName').value.trim(),note=$('custNote').value.trim();
+  if(mode==='Book a table'){
+    var d=$('bookDate').value,t=$('bookTime').value,party=$('bookParty').value;
+    if(!d||!t||!party){showError('Please choose a date, time and party size for your table.');return}
+    var blines=['Hi Bru Buna! '+(name?'I am '+name+'. ':'')+'I would like to book a table.','','Date: '+d,'Time: '+t,'Party: '+party];
+    if(note){blines.push('');blines.push('Note: '+note)}
+    blines.push('');blines.push('Please confirm. Thank you!');
+    window.open('https://wa.me/919767722793?text='+encodeURIComponent(blines.join('\n')),'_blank');return;
+  }
+  if(!ids.length){showError('Your order is empty — add something from the menu first, then send.');return}
   var lines=['Hi Bru Buna! '+(name?'I am '+name+'. ':'')+'I would like to: '+mode+'.'];
-  if(ids.length){lines.push('');lines.push('My order:');ids.forEach(function(id){var m=byId(id);lines.push('• '+m.name+' x '+cart[id]+' — '+money(m.price*cart[id]))});lines.push('Total: '+money(cartTotal()))}
-  else if(mode==='Order for pickup'){toast('Add something from the menu first');document.getElementById('menu').scrollIntoView({behavior:'smooth'});return}
+  lines.push('');lines.push('My order:');ids.forEach(function(id){var m=byId(id);lines.push('• '+m.name+' x '+cart[id]+' — '+money(m.price*cart[id]))});lines.push('Total: '+money(cartTotal()));
+  var pt=$('pickupTime').value;if(pt)lines.push('Pickup time: '+pt);
   if(note){lines.push('');lines.push('Note: '+note)}
   lines.push('');lines.push('Please confirm. Thank you!');
   window.open('https://wa.me/919767722793?text='+encodeURIComponent(lines.join('\n')),'_blank');
 });
 /* signature discs */
 var SIGPOS={cappuccino:'50% 54%',pizza:'50% 40%',momos:'50% 50%',burger:'50% 50%',choccake:'50% 66%',coldcoffee:'50% 58%'};
-$('discRail').innerHTML=SIG.map(function(id,i){var m=byId(id);return '<button class="disc" data-disc="'+i+'" aria-label="Show '+m.name+'"><img src="'+m.img+'" alt="'+m.name+'" style="object-position:'+(SIGPOS[id]||'50% 50%')+'"></button>'}).join('');
+$('discRail').innerHTML=SIG.map(function(id,i){var m=byId(id);return '<button class="disc" data-disc="'+i+'" aria-label="Show '+m.name+'"><img src="'+m.img+'" alt="'+m.name+'" style="object-position:'+(SIGPOS[id]||'50% 50%')+'"><span class="disc-lab">'+m.name+'</span></button>'}).join('');
 $('sigDots').innerHTML=SIG.map(function(){return '<i></i>'}).join('');
 function setSig(i){
   sigIdx=Math.max(0,Math.min(SIG.length-1,i));var m=byId(SIG[sigIdx]);
   $('sigName').textContent=m.name;$('sigDesc').textContent=m.desc;$('sigPrice').textContent=money(m.price);
   var d=document.querySelectorAll('.disc'),dots=document.querySelectorAll('.sig-dots i');
-  for(var j=0;j<d.length;j++){d[j].classList.toggle('on',j===sigIdx);dots[j].classList.toggle('on',j===sigIdx)}
+  for(var j=0;j<d.length;j++){d[j].classList.toggle('on',j===sigIdx);dots[j].classList.toggle('on',j===sigIdx)}var sn=cart[SIG[sigIdx]]||0;var sa=$('sigAdd');if(sa)sa.textContent=sn?'Added · '+sn:'Add +';
 }
 var discEls=document.querySelectorAll('[data-disc]');
-for(var di=0;di<discEls.length;di++)discEls[di].addEventListener('click',function(){setSig(+this.getAttribute('data-disc'))});
+for(var di=0;di<discEls.length;di++)discEls[di].addEventListener('click',function(){var i=+this.getAttribute('data-disc');setSig(i);if(window.__sigGo)window.__sigGo(i)});
+$('sigPrev').addEventListener('click',function(){var i=Math.max(0,sigIdx-1);setSig(i);if(window.__sigGo)window.__sigGo(i)});
+$('sigNext').addEventListener('click',function(){var i=Math.min(SIG.length-1,sigIdx+1);setSig(i);if(window.__sigGo)window.__sigGo(i)});
 $('sigAdd').addEventListener('click',function(){addItem(SIG[sigIdx])});
 setSig(0);
 /* best sellers */
@@ -581,7 +641,7 @@ if(window.gsap&&window.ScrollTrigger&&!window.matchMedia('(prefers-reduced-motio
     var pr=v.play(); if(pr&&pr.then)pr.then(function(){v.pause()}).catch(function(){});
   }
   document.querySelectorAll('video.scrub').forEach(function(v){
-    scrubVids[v.id]={el:v,target:0,cur:0};
+    scrubVids[v.id]={el:v,target:0,cur:0,frac:0};
     if('IntersectionObserver' in window){
       new IntersectionObserver(function(es,io){es.forEach(function(e){if(e.isIntersecting){primeVideo(v);io.disconnect()}})},{rootMargin:'120% 0px'}).observe(v);
     }else primeVideo(v);
@@ -589,41 +649,37 @@ if(window.gsap&&window.ScrollTrigger&&!window.matchMedia('(prefers-reduced-motio
   gsap.ticker.add(function(){
     for(var k in scrubVids){var o=scrubVids[k],v=o.el;
       if(v.readyState<1||!v.duration)continue;
+      o.target=o.frac*v.duration;
       o.cur+=(o.target-o.cur)*.16;
       if(Math.abs(o.cur-o.target)<.01)o.cur=o.target;
-      if(Math.abs(v.currentTime-o.cur)>.03){try{v.currentTime=Math.min(o.cur,v.duration-.05)}catch(e){}}
+      if(!v.seeking&&Math.abs(v.currentTime-o.cur)>.04){try{v.currentTime=Math.min(o.cur,v.duration-.05)}catch(e){}}
     }
   });
-  function scrubTo(id,frac){var o=scrubVids[id];if(o&&o.el.duration)o.target=Math.max(0,Math.min(1,frac))*o.el.duration}
+  function scrubTo(id,frac){var o=scrubVids[id];if(!o)return;o.frac=Math.max(0,Math.min(1,frac));primeVideo(o.el)}
 
   mm.add('(prefers-reduced-motion: no-preference)',function(){
     /* Rules: content is visible as a scene enters (never opacity-0 heads),
        pins are short, and every scene ends on a held, finished frame so the
        next section rolls in over a photo — no dead black transitions. */
 
-    /* 1 · HERO — real café video, then real milk-pour/latte-art video,
-       both scrubbed by scroll; title leaves for the pour, returns on the
-       finished rosetta. */
-    gsap.timeline({scrollTrigger:{trigger:'#top',start:'top top',end:'+=170%',scrub:.5,pin:true,anticipatePin:1,
-      onUpdate:function(self){var pr=self.progress;
-        scrubTo('cafeVid',Math.min(1,pr/.38));
-        scrubTo('latteVid',Math.max(0,(pr-.3)/.68));
-      }}})
-      .to('#scrollCue',{opacity:0,duration:.12},0)
-      .to('#heroCopy',{y:-36,opacity:0,duration:.22,ease:'power1.in'},.3)
-      .to('#latteVid',{opacity:1,duration:.16,ease:'power1.inOut'},.34)
-      .fromTo('#heroCopy',{y:36,opacity:0},{y:0,opacity:1,duration:.2,ease:'power1.out',immediateRender:false},.82)
-      .to({},{duration:.12});
+    /* 1 · HERO — generated video scrubbed by scroll: café cup, milk pour,
+       latte-art rosetta; title leaves for the pour, returns on the finish. */
+    gsap.timeline({scrollTrigger:{trigger:'#top',start:'top top',end:'+=95%',scrub:.5,pin:true,anticipatePin:1,
+      onUpdate:function(self){scrubTo('heroVid',self.progress)}}})
+      .to('#scrollCue',{opacity:0,duration:.1},0)
+      .to('#heroCopy',{y:-18,opacity:.25,scale:.97,duration:.3,ease:'power1.inOut'},.3)
+      .to('#heroCopy',{y:0,opacity:1,scale:1,duration:.22,ease:'power1.out'},.78)
+      .to({},{duration:.1},.98);
 
     /* 2 · STORY — rail travels; head + cards visible from entry */
     var storyRail=$('storyRail');
-    gsap.timeline({scrollTrigger:{trigger:'#story',start:'top top',end:'+=75%',scrub:.6,pin:true,anticipatePin:1,invalidateOnRefresh:true}})
+    gsap.timeline({scrollTrigger:{trigger:'#story',start:'top top',end:'+=45%',scrub:.6,pin:true,anticipatePin:1,invalidateOnRefresh:true}})
       .fromTo('.story-card',{y:26},{y:0,stagger:.1,duration:.5,ease:'power1.out'},0)
-      .to(storyRail,{x:function(){return -Math.max(0,storyRail.scrollWidth-window.innerWidth+24)},ease:'none',duration:2},0)
+      .to(storyRail,{x:function(){return -Math.max(0,storyRail.scrollWidth-window.innerWidth+48)},ease:'none',duration:2},0)
       .to({},{duration:.25});
 
     /* 3 · PIZZA — real cheese-pull video scrubbed by scroll */
-    gsap.timeline({scrollTrigger:{trigger:'#pizza',start:'top top',end:'+=150%',scrub:.5,pin:true,anticipatePin:1,
+    gsap.timeline({scrollTrigger:{trigger:'#pizza',start:'top top',end:'+=85%',scrub:.5,pin:true,anticipatePin:1,invalidateOnRefresh:true,
       onUpdate:function(self){scrubTo('pizzaVid',self.progress)}}})
       .fromTo('#pizza .vid-frame',{scale:.96},{scale:1,ease:'none',duration:1},0)
       .to({},{duration:.15});
@@ -644,30 +700,30 @@ if(window.gsap&&window.ScrollTrigger&&!window.matchMedia('(prefers-reduced-motio
       var idx=Math.round(pos);if(idx!==sigIdx)setSig(idx);
     }
     paintSig();
-    gsap.to(sigState,{pos:SIG.length-1,ease:'none',
-      scrollTrigger:{trigger:'#signature',start:'top top',end:'+=135%',scrub:.6,pin:true,anticipatePin:1,invalidateOnRefresh:true,
+    var sigTween=gsap.to(sigState,{pos:SIG.length-1,ease:'none',
+      scrollTrigger:{trigger:'#signature',start:'top top',end:'+=80%',scrub:.6,pin:true,anticipatePin:1,invalidateOnRefresh:true,
         onUpdate:paintSig,onRefresh:paintSig}});
+    window.__sigGo=function(i){var st=sigTween.scrollTrigger;if(!st)return;var y=st.start+(st.end-st.start)*(i/(SIG.length-1));window.scrollTo({top:y,behavior:'smooth'})};
 
     /* 5 · STEAMER — real bamboo-steamer video: lid opens, momos revealed,
        chopsticks lift one, all scrubbed by scroll */
-    gsap.timeline({scrollTrigger:{trigger:'#steamer',start:'top top',end:'+=150%',scrub:.5,pin:true,anticipatePin:1,
-      onUpdate:function(self){scrubTo('momosVid',self.progress)}}})
+    gsap.timeline({scrollTrigger:{trigger:'#steamer',start:'top top',end:'+=85%',scrub:.5,pin:true,anticipatePin:1,invalidateOnRefresh:true,
+      onUpdate:function(self){scrubTo('momosVid',Math.min(.88,self.progress))}}})
       .fromTo('#steamer .vid-frame',{scale:.96},{scale:1,ease:'none',duration:1},0)
       .to({},{duration:.15});
 
-    /* 7 · BURGER — real assembly video scrubbed by scroll, ending on the
-       finished stacked burger */
-    gsap.timeline({scrollTrigger:{trigger:'#burger',start:'top top',end:'+=150%',scrub:.5,pin:true,anticipatePin:1,
-      onUpdate:function(self){scrubTo('burgerVid',Math.min(1,self.progress/.86))}}})
-      .fromTo('#burgerFrame',{scale:.96},{scale:1,ease:'none',duration:.86},0)
-      .to('#burgerFinal',{opacity:1,duration:.14,ease:'power1.inOut'},.86)
-      .to({},{duration:.12});
+    /* 7 · BURGER — generated layers-assemble video scrubbed by scroll,
+       ending held on the finished stacked burger */
+    gsap.timeline({scrollTrigger:{trigger:'#burger',start:'top top',end:'+=85%',scrub:.5,pin:true,anticipatePin:1,invalidateOnRefresh:true,
+      onUpdate:function(self){scrubTo('burgerVid',Math.min(1,self.progress/.92))}}})
+      .fromTo('#burgerFrame',{scale:.96},{scale:1,ease:'none',duration:.92},0)
+      .to({},{duration:.12},.92);
 
     /* 8 · BEST SELLERS — rail travels; head + cards visible from entry */
     var bestRail=$('bestRail');
-    gsap.timeline({scrollTrigger:{trigger:'#best',start:'top top',end:'+=80%',scrub:.6,pin:true,anticipatePin:1,invalidateOnRefresh:true}})
+    gsap.timeline({scrollTrigger:{trigger:'#best',start:'top top',end:'+=50%',scrub:.6,pin:true,anticipatePin:1,invalidateOnRefresh:true}})
       .fromTo('.best-card',{y:26},{y:0,stagger:.09,duration:.5,ease:'power1.out'},0)
-      .to(bestRail,{x:function(){return -Math.max(0,bestRail.scrollWidth-window.innerWidth+24)},ease:'none',duration:2},0)
+      .to(bestRail,{x:function(){return -Math.max(0,bestRail.scrollWidth-window.innerWidth+48)},ease:'none',duration:2},0)
       .to({},{duration:.25});
 
     /* 9 · EXPERIENCE parallax */
